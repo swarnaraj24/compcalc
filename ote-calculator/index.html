@@ -9,30 +9,6 @@
   <meta name="description" content="Calculate On-Target Earnings (OTE), base vs. variable pay splits (50/50, 60/40), implied commission rate, and earnings across 50% to 150% quota attainment." />
   <link rel="canonical" href="https://compcalc-a1x.pages.dev/ote-calculator/" />
   <link rel="stylesheet" href="/assets/css/style.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What does OTE mean in sales?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "OTE stands for On-Target Earnings. It is the total annual gross compensation a salesperson is expected to earn if they achieve 100% of their assigned sales quota, combining guaranteed base salary plus target variable commission."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a standard SaaS OTE pay mix?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Account Executives (AEs) commonly have a 50/50 pay mix (50% base salary, 50% variable commission), while Sales Development Representatives (SDRs) typically have a 60/40 or 70/30 pay mix."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <header>
@@ -127,8 +103,9 @@
               <th>Total Pay</th>
             </tr>
           </thead>
-          <tbody id="matrixBody"></tbody>
+          <tbody id="matrixBody"><tr><td>50%</td><td>$400,000</td><td>$120,000</td></tr><tr><td>75%</td><td>$600,000</td><td>$140,000</td></tr><tr><td>100%</td><td>$800,000</td><td>$160,000</td></tr><tr><td>125%</td><td>$1,000,000</td><td>$190,000</td></tr><tr><td>150%</td><td>$1,200,000</td><td>$220,000</td></tr></tbody>
         </table>
+        <p class="form-group"><small>Illustrative scenario: straight-line variable pay up to 100% attainment, then the selected accelerator applies to incremental attainment above quota. Values update when inputs change.</small></p>
       </div>
     </section>
 
@@ -140,8 +117,39 @@
         Implied Commission Rate (%) = (Target Variable &divide; Annual Quota) &times; 100<br/>
         Quota-to-OTE Ratio = Annual Quota &divide; OTE
       </div>
-      <p>In B2B SaaS, a healthy <strong>Quota-to-OTE ratio</strong> typically ranges between <strong>4x and 6x</strong>. If a role offers $150,000 OTE with a $750,000 annual quota (5x ratio), the quota is generally aligned with industry benchmarks. Ratios above 8x–10x often indicate an aggressive or difficult-to-attain target unless average deal sizes are large.</p>
+      <p>Quota-to-OTE ratios are sometimes used as a high-level planning reference, but there is no universal healthy range. The appropriate ratio depends on role type, average contract value, sales cycle, territory potential, gross margin, market maturity, quota methodology and historical attainment. A ratio by itself cannot establish whether a quota is fair or achievable.</p>
     </article>
+
+
+    <article class="article-section">
+      <h2>Understanding base salary, variable pay and OTE</h2>
+      <p>On-target earnings (OTE) is the annual target cash compensation a sales professional is expected to earn at the plan's defined target performance, commonly 100% of quota. OTE usually combines guaranteed base salary and target variable compensation. It is not the same as guaranteed salary, total rewards or actual earnings.</p>
+      <div class="formula-block">OTE = Annual base salary + Target annual variable pay<br/>Base pay mix (%) = Base salary ÷ OTE × 100<br/>Variable pay mix (%) = Target variable pay ÷ OTE × 100<br/>Quota-to-OTE ratio = Annual quota ÷ OTE</div>
+      <h3>Understanding common pay mixes</h3>
+      <p>A 50/50 pay mix means half of target cash compensation is base salary and half is variable pay. A 60/40 mix means 60% base and 40% variable. A 70/30 mix means 70% base and 30% variable. These are ways to describe a compensation structure, not universal standards for a particular job title or industry.</p>
+      <div class="table-wrap"><table class="breakdown-table"><thead><tr><th>Pay mix</th><th>Base share</th><th>Variable share</th></tr></thead><tbody><tr><td>50/50</td><td>50%</td><td>50%</td></tr><tr><td>60/40</td><td>60%</td><td>40%</td></tr><tr><td>70/30</td><td>70%</td><td>30%</td></tr><tr><td>80/20</td><td>80%</td><td>20%</td></tr></tbody></table></div>
+      <h3>Worked example: $160,000 OTE</h3>
+      <p>Assume annual base salary of $80,000 and target variable compensation of $80,000. OTE is $160,000. If the annual quota is $800,000, the quota-to-OTE ratio is 5.0x. The implied target variable rate is 10% of quota, assuming the entire target variable amount is earned at 100% attainment and the plan uses a simple revenue-based relationship.</p>
+      <h3>How attainment affects earnings</h3>
+      <p>At 75% attainment, a straight-line plan with no threshold or gate would pay 75% of target variable compensation. At 100%, it would pay the full target variable amount. Above 100%, an accelerator may increase earnings. The calculator's scenario matrix assumes straight-line variable pay up to quota and the selected multiplier on incremental attainment above quota. Actual plans may use thresholds, caps, product rates, payout curves or other mechanics.</p>
+      <h3>How to compare two sales job offers</h3>
+      <ul>
+        <li>Compare guaranteed base salary separately from target variable compensation.</li>
+        <li>Review the quota, territory, account assignment and ramp period.</li>
+        <li>Ask how many comparable representatives achieved quota in recent periods, if reliable data is available.</li>
+        <li>Understand accelerator thresholds, caps, payout timing and commission crediting.</li>
+        <li>Review benefits, equity, sign-on payments and other compensation separately from OTE.</li>
+      </ul>
+      <h2>OTE calculator FAQs</h2>
+      <h3>Is OTE guaranteed?</h3>
+      <p>No. Base salary is generally the fixed component, while variable pay depends on performance and the compensation plan's terms. OTE describes target earnings, not a guaranteed minimum.</p>
+      <h3>Does OTE include bonuses and equity?</h3>
+      <p>Usage varies by employer. In sales compensation, OTE commonly refers to base salary plus target sales incentive. Equity, benefits, sign-on bonuses and discretionary awards should be identified separately unless an employer explicitly defines them as part of OTE.</p>
+      <h3>What does a 5x quota-to-OTE ratio mean?</h3>
+      <p>It means annual quota is five times the stated OTE. It is a descriptive ratio, not proof that the quota is achievable or that the compensation is competitive.</p>
+      <p class="editorial-note">The scenario matrix is an illustrative model. It does not represent a particular employer's compensation plan or guarantee future earnings.</p>
+    </article>
+
   </main>
 
   <footer>
@@ -174,7 +182,7 @@
     document.getElementById('payMix').addEventListener('change', (e) => {
       const val = e.target.value;
       if (val !== 'custom') {
-        const base = parseFloat(document.getElementById('basePay').value) || 0;
+        const base = Math.max(0, parseFloat(document.getElementById('basePay').value) || 0);
         const basePct = parseFloat(val) / 100;
         const varPct = 1 - basePct;
         const totalOTE = basePct > 0 ? base / basePct : 0;
@@ -189,15 +197,15 @@
     });
 
     function calcOTE() {
-      const base = parseFloat(document.getElementById('basePay').value) || 0;
+      const base = Math.max(0, parseFloat(document.getElementById('basePay').value) || 0);
       const mix = document.getElementById('payMix').value;
       if (mix !== 'custom') {
         const basePct = parseFloat(mix) / 100;
         document.getElementById('variablePay').value = Math.round((base / basePct) * (1 - basePct));
       }
-      const variable = parseFloat(document.getElementById('variablePay').value) || 0;
-      const quota = parseFloat(document.getElementById('annualQuota').value) || 0;
-      const mult = parseFloat(document.getElementById('accelMultiplier').value) || 1;
+      const variable = Math.max(0, parseFloat(document.getElementById('variablePay').value) || 0);
+      const quota = Math.max(0, parseFloat(document.getElementById('annualQuota').value) || 0);
+      const mult = Math.min(5, Math.max(1, parseFloat(document.getElementById('accelMultiplier').value) || 1));
 
       const ote = base + variable;
       const baseShare = ote > 0 ? Math.round((base / ote) * 100) : 0;

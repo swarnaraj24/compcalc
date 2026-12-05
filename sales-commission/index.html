@@ -6,40 +6,9 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1770005223805824"
      crossorigin="anonymous"></script>
   <title>Sales Commission Calculator (Flat, Tiered &amp; Accelerators) — CompCalc</title>
-  <meta name="description" content="Free Sales Commission Calculator supporting flat rate, tiered marginal brackets, quota attainment accelerators, base salary, and draw against commission." />
+  <meta name="description" content="Calculate flat-rate and progressive tiered sales commission, quota attainment, accelerators, base pay and draw scenarios. See formulas and worked examples." />
+  <link rel="canonical" href="https://compcalc-a1x.pages.dev/sales-commission/" />
   <link rel="stylesheet" href="/assets/css/style.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do you calculate sales commission?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Multiply total commissionable revenue (or gross profit) by the commission rate. For example, $80,000 in sales at an 8% commission rate equals $6,400 in commission."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between marginal and flat tiered commission?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In a marginal (progressive) tiered plan, each higher commission rate applies only to the revenue earned within that bracket—similar to income tax brackets. In a retroactive (cliff) plan, crossing a threshold applies the higher rate to all sales in the period."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does a draw against commission work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A draw is an advance paid against future commissions. With a recoverable draw, if earned commission is less than the draw, the shortfall carries over as a balance owed against future commissions. With a non-recoverable draw, the rep keeps the guaranteed draw amount with no clawback."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <header>
@@ -139,7 +108,7 @@
       </div>
 
       <div class="card">
-        <div class="result-box">
+        <div class="result-box" aria-live="polite">
           <div class="result-label">Total Gross Payout</div>
           <div class="result-main" id="totalPayout">$15,400.00</div>
           <div style="font-size:0.88rem; color:#065f46;" id="effectiveRateText">Effective Commission Rate: 8.67%</div>
@@ -200,8 +169,44 @@
 
       <h2>Frequently Asked Questions</h2>
       <p><strong>What is a recoverable vs. non-recoverable draw?</strong><br/>
-      During onboarding, companies often provide a guaranteed monthly draw while a rep builds pipeline. If your draw is $3,000 and you only earn $1,800 in commission, a <em>recoverable</em> draw means you still receive $3,000 this month, but the $1,200 shortfall is deducted from future commission checks. A <em>non-recoverable</em> draw acts as a guaranteed minimum bonus with no clawback.</p>
+      During onboarding, companies often provide a guaranteed monthly draw while a rep builds pipeline. If your draw is $3,000 and you only earn $1,800 in commission, a <em>recoverable</em> draw means you receive the agreed draw amount, while the $1,200 shortfall may be carried forward or reconciled under the written plan. A <em>non-recoverable</em> draw generally does not require the representative to repay the shortfall. The precise treatment depends on the contract and applicable law.</p>
     </article>
+
+
+    <article class="article-section">
+      <h2>How sales commission is calculated</h2>
+      <p>Sales commission is variable compensation linked to eligible sales activity. A simple plan pays a fixed percentage of commissionable revenue. More complex plans may use different rates by product, territory, attainment band or deal type. Before calculating a payout, identify the plan's commission basis: bookings, recognized revenue, collected cash, units sold or gross profit.</p>
+      <div class="formula-block">Flat commission = Commissionable sales × Commission rate<br/>Quota attainment (%) = Credited sales ÷ Quota × 100<br/>Effective commission rate (%) = Earned commission ÷ Commissionable sales × 100</div>
+      <h3>Flat-rate commission example</h3>
+      <p>If a representative earns 8% on $50,000 of eligible sales, the estimated commission is $50,000 × 0.08 = <strong>$4,000</strong>. This example assumes all $50,000 is eligible and there are no caps, exclusions, splits or adjustments.</p>
+      <h3>Progressive tiered commission example</h3>
+      <p>Consider a plan with a 5% rate on the first $10,000, 8% on the next $20,000 and 10% above $30,000. At $40,000 in commissionable sales, the calculation is:</p>
+      <div class="table-wrap"><table class="breakdown-table"><thead><tr><th>Revenue band</th><th>Rate</th><th>Commission</th></tr></thead><tbody><tr><td>First $10,000</td><td>5%</td><td>$500</td></tr><tr><td>Next $20,000</td><td>8%</td><td>$1,600</td></tr><tr><td>Remaining $10,000</td><td>10%</td><td>$1,000</td></tr><tr><td><strong>Total</strong></td><td>—</td><td><strong>$3,100</strong></td></tr></tbody></table></div>
+      <p>This is a marginal or progressive tier structure: each rate applies only to the sales in its own band. A retroactive plan may instead apply the newly achieved rate to all eligible sales after a threshold is crossed. The two methods can produce materially different results, so check the plan document before using a calculator output as a payout estimate.</p>
+      <h3>How quota accelerators work</h3>
+      <p>An accelerator increases the commission rate after a defined performance threshold. In a marginal accelerator, the higher rate applies only to eligible sales above the threshold. For example, if the base rate is 8% up to a $100,000 quota and the rate above quota is 12%, then $120,000 in sales produces $8,000 on the first $100,000 plus $2,400 on the next $20,000, for $10,400 total commission.</p>
+      <h3>Recoverable and non-recoverable draws</h3>
+      <p>A draw is an advance or guaranteed payment against variable compensation. Under a recoverable arrangement, a shortfall between the draw and earned commission may be carried forward or otherwise reconciled under the plan. Under a non-recoverable arrangement, the representative generally does not repay the shortfall. The legal and payroll treatment depends on the contract and applicable law; this calculator is not a contract interpretation tool.</p>
+      <h3>What can change the final commission?</h3>
+      <ul>
+        <li>Crediting rules for split deals, overlays, renewals and multi-year contracts.</li>
+        <li>Whether the plan pays on bookings, invoicing, revenue recognition or cash collection.</li>
+        <li>Caps, thresholds, minimum performance gates, clawbacks and cancellations.</li>
+        <li>Territory changes, quota proration, leave, ramp periods and plan amendments.</li>
+        <li>Currency conversion, product-specific rates and approval requirements.</li>
+      </ul>
+      <h2>Frequently asked questions about sales commission</h2>
+      <h3>Is commission calculated on revenue or gross profit?</h3>
+      <p>It depends on the compensation plan. Revenue-based plans apply a rate to eligible sales revenue. Gross-profit plans apply a rate to the eligible gross profit amount after the plan-defined costs are deducted.</p>
+      <h3>What is an effective commission rate?</h3>
+      <p>It is the total earned commission divided by the commissionable sales amount, expressed as a percentage. With tiers or accelerators, it may differ from any single rate shown in the plan.</p>
+      <h3>Does reaching quota always increase the rate on all sales?</h3>
+      <p>No. A marginal accelerator applies the higher rate only to sales above the threshold. A retroactive accelerator may apply a higher rate to all eligible sales once the threshold is achieved. The plan wording determines which method applies.</p>
+      <h3>Does this calculator include taxes or payroll deductions?</h3>
+      <p>No. Results are gross compensation estimates before income tax, payroll withholding, benefits, deductions or employer-specific adjustments.</p>
+      <p class="editorial-note">Examples use hypothetical amounts and simplified plan rules. Always verify the commission basis, crediting rules and payout terms in the applicable compensation plan.</p>
+    </article>
+
   </main>
 
   <footer>
@@ -268,18 +273,18 @@
     }
 
     function calculate() {
-      const sales = parseFloat(document.getElementById('salesAmount').value) || 0;
-      const baseSalary = parseFloat(document.getElementById('baseSalary').value) || 0;
-      const drawAmount = parseFloat(document.getElementById('drawAmount').value) || 0;
+      const sales = Math.max(0, parseFloat(document.getElementById('salesAmount').value) || 0);
+      const baseSalary = Math.max(0, parseFloat(document.getElementById('baseSalary').value) || 0);
+      const drawAmount = Math.max(0, parseFloat(document.getElementById('drawAmount').value) || 0);
       const drawType = document.getElementById('drawType').value;
-      const quota = parseFloat(document.getElementById('quotaAmount').value) || 0;
+      const quota = Math.max(0, parseFloat(document.getElementById('quotaAmount').value) || 0);
 
       let commission = 0;
       let detailRows = [];
 
       if (currentMode === 'flat') {
-        const rate = (parseFloat(document.getElementById('flatRate').value) || 0) / 100;
-        const accelRate = (parseFloat(document.getElementById('accelRate').value) || 0) / 100;
+        const rate = Math.min(100, Math.max(0, parseFloat(document.getElementById('flatRate').value) || 0)) / 100;
+        const accelRate = Math.min(100, Math.max(0, parseFloat(document.getElementById('accelRate').value) || 0)) / 100;
 
         if (quota > 0 && sales > quota) {
           const baseComm = quota * rate;
@@ -294,9 +299,9 @@
       } else {
         const rows = document.querySelectorAll('#tierList .tier-row');
         rows.forEach((r, idx) => {
-          const min = parseFloat(r.querySelector('.t-min').value) || 0;
-          const max = parseFloat(r.querySelector('.t-max').value) || 0;
-          const rate = (parseFloat(r.querySelector('.t-rate').value) || 0) / 100;
+          const min = Math.max(0, parseFloat(r.querySelector('.t-min').value) || 0);
+          const max = Math.max(0, parseFloat(r.querySelector('.t-max').value) || 0);
+          const rate = Math.min(100, Math.max(0, parseFloat(r.querySelector('.t-rate').value) || 0)) / 100;
           if (sales > min && max > min) {
             const taxableInTier = Math.min(sales, max) - min;
             const tierComm = taxableInTier * rate;

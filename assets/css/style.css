@@ -336,3 +336,164 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   nav { gap: 10px 14px; }
   .footer-wrap { flex-direction: column; }
 }
+
+/* =========================================================
+   CompCalc Glassmorphism layer
+   Subtle frosted surfaces, soft ambient gradients and
+   accessible contrast. Applied without changing calculator logic.
+   ========================================================= */
+:root {
+  --bg: #eef4ff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --border: rgba(148, 163, 184, 0.28);
+  --text: #10213a;
+  --muted: #53647d;
+  --primary: #315fce;
+  --primary-hover: #244eaf;
+  --accent-bg: rgba(219, 234, 254, 0.72);
+  --success: #087b66;
+  --success-bg: rgba(209, 250, 229, 0.68);
+  --radius: 18px;
+  --shadow: 0 12px 34px rgba(35, 64, 115, 0.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(96, 165, 250, .22), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgba(167, 139, 250, .18), transparent 32rem),
+    radial-gradient(ellipse at 55% 90%, rgba(45, 212, 191, .12), transparent 38rem),
+    linear-gradient(135deg, #f5f8ff 0%, #edf3fc 48%, #f7f5ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+header {
+  background: rgba(255, 255, 255, .68);
+  border-bottom: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 8px 28px rgba(38, 63, 105, .06);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+}
+.brand { letter-spacing: -.045em; }
+.brand span { color: #4778e8; }
+nav a { transition: color .18s ease; }
+nav a:hover, nav a.active { color: #315fce; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(34px, 6vw, 68px) clamp(22px, 4vw, 48px);
+  margin: 28px 0 24px;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 26px;
+  background: linear-gradient(120deg, rgba(255,255,255,.82), rgba(255,255,255,.48));
+  box-shadow: 0 20px 55px rgba(44, 72, 125, .10), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  right: -74px;
+  top: -115px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96,165,250,.28), rgba(129,140,248,.08) 62%, transparent 72%);
+  pointer-events: none;
+}
+.hero h1 { max-width: 760px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.045em; }
+.hero p { max-width: 760px; font-size: clamp(1rem, 1.5vw, 1.12rem); }
+
+.card, .article-section {
+  background: rgba(255, 255, 255, .68);
+  border: 1px solid rgba(255, 255, 255, .88);
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(37, 63, 110, .075), inset 0 1px 0 rgba(255,255,255,.92);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 143, 235, .42);
+  box-shadow: 0 20px 44px rgba(37, 75, 145, .13), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.tool-card h2 { letter-spacing: -.02em; }
+.badge {
+  border: 1px solid rgba(96, 143, 235, .14);
+  border-radius: 999px;
+  background: rgba(219, 234, 254, .72);
+  color: #2854b4;
+  letter-spacing: .035em;
+}
+.btn {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4779e6, #315bc2);
+  box-shadow: 0 7px 16px rgba(49, 91, 194, .20);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn:hover { background: linear-gradient(135deg, #3c6ed9, #284fae); transform: translateY(-1px); box-shadow: 0 10px 20px rgba(49, 91, 194, .25); }
+.btn-outline { background: rgba(255,255,255,.5); box-shadow: none; border-color: rgba(49,95,206,.38); }
+.btn-outline:hover { background: rgba(219,234,254,.72); }
+
+.calc-layout { gap: 22px; }
+.calc-layout > .card { background: rgba(255,255,255,.73); }
+.tabs { border-color: rgba(148,163,184,.28); }
+.tab-btn {
+  border-radius: 999px;
+  background: rgba(255,255,255,.58);
+  border-color: rgba(148,163,184,.3);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.tab-btn.active { background: linear-gradient(135deg, #4779e6, #315bc2); border-color: transparent; box-shadow: 0 5px 14px rgba(49,91,194,.18); }
+input[type="number"], input[type="text"], input[type="email"], select, textarea {
+  border: 1px solid rgba(148,163,184,.38);
+  border-radius: 10px;
+  background: rgba(255,255,255,.76);
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(31,52,86,.025);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input[type="number"]:focus, input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(59,110,218,.75);
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 0 0 4px rgba(59,110,218,.12);
+}
+.result-box {
+  background: linear-gradient(135deg, rgba(209,250,229,.82), rgba(236,253,245,.66));
+  border: 1px solid rgba(110,231,183,.58);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+}
+.result-main { color: #075e4b; letter-spacing: -.035em; }
+.formula-block, .content-grid > div, .guide-list > div, .editorial-note {
+  border-radius: 12px;
+  background: rgba(239,246,255,.68);
+  border: 1px solid rgba(191,210,244,.45);
+}
+.formula-block { border-left: 4px solid #4779e6; }
+.editorial-note { border-left: 4px solid #4779e6; }
+.breakdown-table th { color: #344866; }
+.breakdown-table td, .breakdown-table th { border-bottom-color: rgba(148,163,184,.25); }
+footer {
+  margin-top: 48px;
+  background: rgba(255,255,255,.58);
+  border-top: 1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+@media (max-width: 640px) {
+  body { background-attachment: scroll; }
+  .hero { border-radius: 20px; margin-top: 18px; padding: 28px 22px; }
+  .card, .article-section { border-radius: 16px; }
+  .tool-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
